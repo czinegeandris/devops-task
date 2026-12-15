@@ -1,0 +1,13 @@
+# Two, so a rollout or a single failing pod causes no downtime.
+replicaCount: 2
+
+# Defaults suit a locally built image (`docker build -t helloapp .`).
+image:
+  repository: helloapp
+  tag: latest
+  # Use the image loaded into the cluster. For "latest", Kubernetes would
+  # otherwise default to Always and try to pull it from a registry.
+  pullPolicy: IfNotPresent
+
+service:
+  port: 80
