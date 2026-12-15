@@ -2,6 +2,7 @@
 replicaCount: 2
 
 # Defaults suit a locally built image (`docker build -t helloapp .`).
+# CI overrides them with the GHCR image and the commit SHA.
 image:
   repository: helloapp
   tag: latest

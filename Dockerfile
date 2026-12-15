@@ -1,5 +1,6 @@
 # 3.13 is the newest Python the pinned Werkzeug 2.0.1 runs on: its routing
 # uses ast.Str, which 3.14 removed.
+# Keep in sync with python-version in .github/workflows/ci-cd.yaml.
 FROM python:3.13-slim
 
 WORKDIR /app
