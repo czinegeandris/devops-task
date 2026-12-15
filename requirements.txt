@@ -4,4 +4,7 @@ gunicorn==20.1.0
 itsdangerous==2.0.1
 Jinja2==3.0.1
 MarkupSafe==2.0.1
+# gunicorn 20.1.0 imports pkg_resources, which setuptools 82 removed.
+# Without this cap, gunicorn fails to start in a fresh environment.
+setuptools<82
 Werkzeug==2.0.1

@@ -1,0 +1,4 @@
+apiVersion: v2
+name: helloapp
+description: The "Hello, World!" Flask app
+version: 0.1.0
