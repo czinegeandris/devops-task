@@ -12,6 +12,11 @@ spec:
       labels:
         app: {{ .Release.Name }}
     spec:
+      # Meets the "restricted" Pod Security Standard.
+      securityContext:
+        runAsNonRoot: true
+        seccompProfile:
+          type: RuntimeDefault
       containers:
         - name: helloapp
           image: "{{ .Values.image.repository }}:{{ .Values.image.tag }}"
@@ -36,3 +41,7 @@ spec:
               memory: 64Mi
             limits:
               memory: 128Mi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
